@@ -67,18 +67,18 @@ def euclidean_distance(goal):
 # *****************************
 # A*  Algorithm
 
-def a_star_search(maze ,heuristic):
+def a_star_search(maze, heuristic):
     visited = []
-    queue = [[maze._start]]
+    Priority_queue = [[maze._start]]
 
     def f_cost(path):
         g=len(path)-1
         h=heuristic(path[-1])
         return g+h
     
-    while queue:
-        queue.sort(key=f_cost) 
-        path = queue.pop(0) 
+    while Priority_queue:
+        Priority_queue.sort(key=f_cost) 
+        path = Priority_queue.pop(0) 
         node = path[-1]
 
         if node in visited:
@@ -93,5 +93,5 @@ def a_star_search(maze ,heuristic):
                 if node2 not in visited:
                  new_path = path.copy()
                  new_path.append(node2)
-                 queue.append(new_path)
+                 Priority_queue.append(new_path)
     return None
