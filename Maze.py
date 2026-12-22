@@ -121,12 +121,29 @@ if __name__ == "__main__":
 
 
     # Apply A* with Manhattan
-    solution = a_star_search(m,euclidean_distance(m._goal))
+    solution = a_star_search(m, manhattan_distance(m._goal))
     if solution is not None:
         print("Solution found!")
+
         m.Mark(solution)
+
         print("Maze with A* solution:")
         print(m)
+
         m.Clear(solution)
     else:
         print("No solution found by A*!")
+
+    # Apply A* with Euclidean
+        solution = a_star_search(m, euclidean_distance(m._goal))
+        if solution is not None:
+            print("Solution found!")
+    
+            m.Mark(solution)
+            
+            print("Maze with A* solution:")
+            print(m)
+    
+            m.Clear(solution)
+        else:
+            print("No solution found by A*!")
